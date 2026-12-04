@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - 'feature/**'
 
 permissions:
   contents: write
@@ -16,7 +17,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -71,9 +72,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C chore/android-prebuild
+          PREBUILD_BRANCH="chore/android-prebuild-${GITHUB_REF_NAME//\//-}"
+          git switch -C "$PREBUILD_BRANCH"
           git add -f android package-lock.json
           # Never commit build outputs, local SDK settings, or the generated debug signing key.
           git reset -q -- android/app/build android/.gradle android/local.properties android/app/debug.keystore || true
           git diff --cached --quiet || git commit -m "chore(android): generate Expo native project"
-          git push --force origin HEAD:chore/android-prebuild
+          git push --force origin "HEAD:$PREBUILD_BRANCH"
