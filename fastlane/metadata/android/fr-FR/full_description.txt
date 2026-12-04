@@ -1,0 +1,10 @@
+Faites une petite pause et profitez d’un sourire avec Kerimos. Découvrez des histoires courtes et amusantes en trois langues : français, arabe et anglais. Parcourez les histoires par catégorie, recherchez un récit, ajoutez vos favoris ou laissez l’application vous surprendre avec une histoire au hasard. Choisissez un thème clair ou sombre. La lecture en arabe prend en charge l’écriture de droite à gauche.
+
+Fonctionnalités :
+- Français, arabe et anglais
+- Histoires courtes et humoristiques
+- Catégories : travail, famille, amis, école et inattendu
+- Recherche et favoris
+- Découverte aléatoire
+- Thème clair et sombre
+- Affichage arabe de droite à gauche
