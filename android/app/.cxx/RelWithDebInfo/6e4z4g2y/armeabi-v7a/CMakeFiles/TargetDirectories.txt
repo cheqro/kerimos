@@ -1,0 +1,3 @@
+/home/runner/work/kerimos/kerimos/android/app/.cxx/RelWithDebInfo/6e4z4g2y/armeabi-v7a/CMakeFiles/appmodules.dir
+/home/runner/work/kerimos/kerimos/android/app/.cxx/RelWithDebInfo/6e4z4g2y/armeabi-v7a/CMakeFiles/edit_cache.dir
+/home/runner/work/kerimos/kerimos/android/app/.cxx/RelWithDebInfo/6e4z4g2y/armeabi-v7a/CMakeFiles/rebuild_cache.dir
