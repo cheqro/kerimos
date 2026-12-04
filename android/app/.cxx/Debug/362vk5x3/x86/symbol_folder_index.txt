@@ -1,0 +1,1 @@
+/home/runner/work/kerimos/kerimos/android/app/build/intermediates/cxx/Debug/362vk5x3/obj/x86

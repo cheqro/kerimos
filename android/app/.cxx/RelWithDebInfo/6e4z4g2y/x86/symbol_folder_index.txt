@@ -1,0 +1,1 @@
+/home/runner/work/kerimos/kerimos/android/app/build/intermediates/cxx/RelWithDebInfo/6e4z4g2y/obj/x86

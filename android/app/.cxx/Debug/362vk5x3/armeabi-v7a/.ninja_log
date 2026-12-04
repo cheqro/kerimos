@@ -1,0 +1,5 @@
+# ninja log v5
+1	21	0	/home/runner/work/kerimos/kerimos/android/app/.cxx/Debug/362vk5x3/armeabi-v7a/CMakeFiles/cmake.verify_globs	b0c71c852db3b45c
+0	5423	1796420761718046238	CMakeFiles/appmodules.dir/home/runner/work/kerimos/kerimos/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	17cdb3a9a9bcc25d
+1	5847	1796420762145044998	CMakeFiles/appmodules.dir/OnLoad.cpp.o	5dbda2fbfd1dc1ec
+5847	5872	1796420762187044876	/home/runner/work/kerimos/kerimos/android/app/build/intermediates/cxx/Debug/362vk5x3/obj/armeabi-v7a/libappmodules.so	ec0aa28b239716e
