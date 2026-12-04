@@ -39,11 +39,11 @@ jobs:
       - name: Generate the native Android project
         run: npx expo prebuild --platform android --clean
 
-      - name: Compile Android debug APK
+      - name: Compile Android debug and release APKs
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleDebug assembleRelease
 
       - name: Upload test APK
         uses: actions/upload-artifact@v4
@@ -53,6 +53,14 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Upload release APK (unsigned)
+        uses: actions/upload-artifact@v4
+        with:
+          name: kerimos-android-release-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Publish generated Android project on a branch
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,6 +68,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C chore/android-prebuild
-          git add android package-lock.json
+          git add -f android package-lock.json
           git diff --cached --quiet || git commit -m "chore(android): generate Expo native project"
           git push --force origin HEAD:chore/android-prebuild
