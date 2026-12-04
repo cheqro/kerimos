@@ -58,8 +58,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kerimos-android-release-unsigned
-          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
-          if-no-files-found: warn
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
           retention-days: 14
 
       - name: Publish generated Android project on a branch
@@ -70,5 +70,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C chore/android-prebuild
           git add -f android package-lock.json
+          # Never commit build outputs, local SDK settings, or the generated debug signing key.
+          git reset -q -- android/app/build android/.gradle android/local.properties android/app/debug.keystore || true
           git diff --cached --quiet || git commit -m "chore(android): generate Expo native project"
           git push --force origin HEAD:chore/android-prebuild
